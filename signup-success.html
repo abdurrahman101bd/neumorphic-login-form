@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Account Created</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+    /* Page-specific: processing spinner + checkmark draw-in, kept local
+       since only this page needs them. */
+    .big-spinner {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: #e8e8e8;
+        box-shadow:
+            inset -6px -6px 10px rgba(255,255,255,.95),
+            inset 6px 6px 10px rgba(184,190,204,.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .big-spinner .ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 3px solid rgba(161,15,15,.15);
+        border-top-color: #a10f0f;
+        animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .icon-circle.success {
+        animation: popIn .45s cubic-bezier(.22,1,.36,1);
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0.4); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="soft-card">
+
+        <!-- STATE 1: processing -->
+        <div class="state-panel active" id="processingState">
+            <div class="big-spinner"><div class="ring"></div></div>
+            <h1 style="font-size: clamp(20px, 6vw, 28px);">Setting Things Up</h1>
+            <p class="desc">Creating your account, please wait a moment...</p>
+        </div>
+
+        <!-- STATE 2: success -->
+        <div class="state-panel" id="doneState">
+            <div class="icon-circle success"><i class="fa-solid fa-circle-check"></i></div>
+            <h1 style="font-size: clamp(20px, 6vw, 28px);">Account Created!</h1>
+            <p class="desc">Your account is ready. This demo stops here — in a real app, a verification email and server-side signup would take over from this point.</p>
+            <a href="index.html" class="back-link" style="justify-content:center; width:100%;"><i class="fa-solid fa-right-to-bracket"></i> Continue to Login</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Simulates the moment a real signup request would resolve.
+    // Replace this timeout with your actual API call and handle
+    // success/error states from the response.
+    setTimeout(() => {
+        document.getElementById('processingState').classList.remove('active');
+        document.getElementById('doneState').classList.add('active');
+    }, 1600);
+</script>
+
+</body>
+</html>

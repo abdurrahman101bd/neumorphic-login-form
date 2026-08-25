@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Premium Neumorphic Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="flip-scene" id="flipScene">
+        <div class="flip-card">
+
+            <!-- FRONT — LOGIN -->
+            <div class="glass-circle front">
+                <div class="accent-ring"></div>
+
+                <form class="login-form" id="loginForm">
+                    <h1>Login</h1>
+                    <div class="subtitle">Sign in to your account</div>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="Username" autocomplete="off" required>
+                    </div>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" autocomplete="off" required>
+                    </div>
+
+                    <div class="forgot">
+                        <div class="remember">
+                            <div class="switch" id="rememberSwitch"></div>
+                            Remember me
+                        </div>
+                        <a href="forgot-password.html">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" id="loginBtn"><span class="spinner"></span><span>Sign In</span></button>
+
+                    <div class="signup-text">Don't have an account? <a id="toSignup">Sign up</a></div>
+                </form>
+            </div>
+
+            <!-- BACK — SIGN UP -->
+            <div class="glass-circle back">
+                <div class="accent-ring"></div>
+
+                <form class="login-form" id="signupForm">
+                    <h1>Sign Up</h1>
+                    <div class="subtitle">Create your account</div>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="Full name" autocomplete="off" required>
+                    </div>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email" autocomplete="off" required>
+                    </div>
+
+                    <div class="input-box" style="margin-bottom: 30px;">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password" autocomplete="off" required>
+                    </div>
+
+                    <button type="submit" id="signupBtn"><span class="spinner"></span><span>Create Account</span></button>
+
+                    <div class="signup-text">Already have an account? <a id="toLogin">Login</a></div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('rememberSwitch').addEventListener('click', function () {
+        this.classList.toggle('on');
+    });
+
+    const scene = document.getElementById('flipScene');
+    document.getElementById('toSignup').addEventListener('click', function () {
+        scene.classList.add('flipped');
+    });
+    document.getElementById('toLogin').addEventListener('click', function () {
+        scene.classList.remove('flipped');
+    });
+
+    // Login: show a brief "signing in" state before handing off.
+    // Replace this block with a real authentication request.
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('loginBtn');
+        btn.classList.add('loading');
+        btn.querySelector('span:last-child').textContent = 'Signing In...';
+        setTimeout(() => {
+            btn.classList.remove('loading');
+            btn.querySelector('span').textContent = 'Sign In';
+            // window.location.href = 'dashboard.html';
+        }, 1400);
+    });
+
+    // Sign up: show a processing state, then hand off to the success page.
+    // Replace this block with a real account-creation request.
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('signupBtn');
+        btn.classList.add('loading');
+        btn.querySelector('span:last-child').textContent = 'Creating Account...';
+        setTimeout(() => {
+            window.location.href = 'signup-success.html';
+        }, 1400);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,423 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e8e8;
+    overflow: hidden;
+    padding: 16px;
+}
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.flip-scene {
+    width: min(520px, 82vw, 82dvh);
+    height: min(520px, 82vw, 82dvh);
+    perspective: 1800px;
+}
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .9s cubic-bezier(.22,1,.36,1);
+    transform-style: preserve-3d;
+}
+
+.flip-scene.flipped .flip-card {
+    transform: rotateY(180deg);
+}
+
+.glass-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e8e8;
+    box-shadow:
+        -22px -22px 44px #ffffff,
+        22px 22px 50px #c3c3c3,
+        -1px -1px 1px rgba(255,255,255,.5) inset;
+    z-index: 5;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.glass-circle.back {
+    transform: rotateY(180deg);
+}
+
+.glass-circle::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 3px 3px 9px rgba(163, 163, 163, 0.18),
+        inset -3px -3px 9px rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+.login-form {
+    position: relative;
+    width: 56%;
+    min-width: 168px;
+    max-width: 290px;
+    z-index: 10;
+}
+
+.login-form h1 {
+    color: #4a4a4a;
+    font-size: clamp(22px, 7.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 4px;
+    text-align: center;
+    text-shadow:
+        1px 1px 1px rgba(255, 255, 255, 0.9),
+        -2px -2px 1px rgba(163, 163, 163, 0.25);
+}
+
+.login-form .subtitle {
+    text-align: center;
+    color: #9a9a9a;
+    font-size: clamp(9px, 2.4vw, 12.5px);
+    font-weight: 500;
+    letter-spacing: .3px;
+    margin-bottom: clamp(12px, 4vw, 28px);
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: clamp(9px, 2.6vw, 18px);
+}
+
+
+.input-box i {
+    position: absolute;
+    left: clamp(10px, 3vw, 18px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: #909090;
+    font-size: clamp(10px, 2.6vw, 15px);
+    z-index: 2;
+    transition: color .35s ease;
+}
+
+.input-box input {
+    width: 100%;
+    height: clamp(30px, 8vw, 46px);
+    padding: 0 clamp(10px, 3vw, 18px) 0 clamp(26px, 7.5vw, 45px);
+    border: none;
+    outline: none;
+    background: #e8e8e8;
+    color: #4a4a4a;
+    font-family: inherit;
+    font-size: clamp(9px, 2.6vw, 14.5px);
+    font-weight: 500;
+    letter-spacing: .2px;
+    border-radius: 12px;
+    box-shadow:
+        inset -6px -6px 10px rgba(255,255,255,.95),
+        inset 6px 6px 10px rgba(184,190,204,.45);
+    transition: box-shadow .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1);
+}
+
+.input-box input::placeholder {
+    color: #a3a3a3;
+    font-weight: 400;
+}
+
+.input-box input:focus {
+    transform: translateY(-2px);
+    box-shadow:
+    inset 3px 3px 6px rgba(120,10,10,.35),
+    inset -3px -3px 6px rgba(212, 55, 55, 0.25);
+}
+
+.input-box input:focus + i,
+.input-box:focus-within i {
+    color: #a10f0f;
+}
+
+.forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -1px;
+    margin-bottom: clamp(14px, 4vw, 30px);
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(8px, 2.2vw, 12px);
+    color: #929191;
+    white-space: nowrap;
+}
+
+.switch {
+    position: relative;
+    width: clamp(24px, 6vw, 32px);
+    height: clamp(14px, 3.5vw, 18px);
+    border-radius: 20px;
+    background: #e8e8e8;
+    box-shadow:
+        inset 3px 3px 6px rgba(184,190,204,.5),
+        inset -3px -3px 6px rgba(255,255,255,.9);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: clamp(10px, 2.6vw, 14px);
+    height: clamp(10px, 2.6vw, 14px);
+    border-radius: 50%;
+    background: #e8e8e8;
+    box-shadow: 1px 1px 3px rgba(0,0,0,.25);
+    transition: left .25s ease, background .25s ease;
+}
+
+.switch.on {
+    box-shadow:
+        inset 3px 3px 6px rgba(120,10,10,.35),
+        inset -3px -3px 6px rgba(212,175,55,.25);
+}
+
+.switch.on::after {
+    left: calc(100% - 2px - clamp(10px, 2.6vw, 14px));
+    background: #a10f0f;
+}
+
+.forgot a {
+    font-size: clamp(8px, 2.2vw, 12px);
+    color: #929191;
+    text-decoration: none;
+    transition: color .3s ease;
+    white-space: nowrap;
+}
+
+.forgot a:hover {
+    color: #a10f0f;
+}
+
+.login-form button {
+    position: relative;
+    width: 100%;
+    height: clamp(30px, 8.5vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    overflow: hidden;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: clamp(9px, 2.8vw, 15.5px);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #838383;
+    background: #e8e8e8;
+    box-shadow:
+        -7px -7px 12px #f8f8f8,
+         7px 7px 12px #c8c8c8;
+    transition: color .4s ease, background .4s ease, box-shadow .4s ease, transform .25s ease;
+}
+
+/* premium sheen sweep on hover */
+.login-form button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg);
+    transition: left .6s ease;
+}
+
+.login-form button:hover::before {
+    left: 130%;
+}
+
+.login-form button:hover {
+    transform: translateY(-2px);
+    color: #f5e9c8;
+    background: linear-gradient(155deg, #b21414 0%, #7c0d0d 100%);
+    box-shadow:
+        0 10px 22px rgba(120, 10, 10, 0.35),
+        -5px -5px 15px rgba(255, 255, 255, 0.6),
+        inset 0 1px 1px rgba(255,255,255,.25);
+}
+
+.login-form button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow:
+        inset 5px 5px 10px rgba(60, 5, 5, 0.4),
+        inset -5px -5px 10px rgba(212, 175, 55, 0.2);
+}
+
+.login-form button:disabled {
+    cursor: not-allowed;
+}
+
+/* Spinner shown on the button while a request is "in flight" */
+.login-form button .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    margin-right: 8px;
+    animation: spin .7s linear infinite;
+}
+
+.login-form button.loading {
+    color: #f5e9c8;
+    background: linear-gradient(155deg, #b21414 0%, #7c0d0d 100%);
+    pointer-events: none;
+}
+
+.login-form button.loading .spinner {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.login-form .signup-text {
+    text-align: center;
+    margin-top: clamp(12px, 4vw, 22px);
+    font-size: clamp(8px, 2.2vw, 12px);
+    color: #9a9a9a;
+}
+
+.login-form .signup-text a {
+    color: #a10f0f;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.soft-card {
+    position: relative;
+    width: min(400px, 90vw);
+    padding: clamp(28px, 7vw, 48px) clamp(22px, 6vw, 40px);
+    border-radius: 32px;
+    background: #e8e8e8;
+    box-shadow:
+        -22px -22px 44px #ffffff,
+        22px 22px 50px #c3c3c3;
+    text-align: center;
+}
+
+.soft-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 3px 3px 9px rgba(163, 163, 163, 0.18),
+        inset -3px -3px 9px rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+.soft-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.soft-card .icon-circle {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8e8e8;
+    box-shadow:
+        inset -6px -6px 10px rgba(255,255,255,.95),
+        inset 6px 6px 10px rgba(184,190,204,.45);
+    font-size: 30px;
+    color: #a10f0f;
+}
+
+.soft-card .icon-circle.success {
+    color: #1e8e5a;
+}
+
+.soft-card p.desc {
+    color: #9a9a9a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0 26px;
+}
+
+.soft-card p.desc strong {
+    color: #6a6a6a;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: #929191;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.back-link:hover {
+    color: #a10f0f;
+}
+
+.state-panel {
+    display: none;
+}
+
+.state-panel.active {
+    display: block;
+}
+
+@media (max-height: 560px) {
+    .flip-scene { width: min(340px, 82vh); height: min(340px, 82vh); }
+}
